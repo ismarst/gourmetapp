@@ -1,0 +1,117 @@
+/* ── Componente Boton ── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-sm);
+  font-family: var(--fuente-sans);
+  font-weight: var(--peso-medio);
+  border-radius: var(--radio-md);
+  border: 1px solid transparent;
+  transition: all var(--transicion-normal);
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Variantes ── */
+
+.btn--primario {
+  background-color: var(--color-primario);
+  color: var(--color-texto-inverso);
+}
+.btn--primario:hover:not(:disabled) {
+  background-color: var(--color-primario-hover);
+  box-shadow: var(--sombra-md);
+}
+
+.btn--secundario {
+  background-color: var(--color-fondo-elevado);
+  color: var(--color-texto);
+  border-color: var(--color-borde);
+}
+.btn--secundario:hover:not(:disabled) {
+  background-color: var(--color-fondo);
+  border-color: var(--color-borde-hover);
+}
+
+.btn--peligro {
+  background-color: var(--color-error);
+  color: var(--color-texto-inverso);
+}
+.btn--peligro:hover:not(:disabled) {
+  background-color: #dc2626;
+  box-shadow: var(--sombra-md);
+}
+
+.btn--fantasma {
+  background-color: transparent;
+  color: var(--color-primario);
+}
+.btn--fantasma:hover:not(:disabled) {
+  background-color: var(--color-primario-claro);
+}
+
+/* ── Tamaños ── */
+
+.btn--sm {
+  padding: 6px 12px;
+  font-size: var(--texto-sm);
+  height: 32px;
+}
+
+.btn--md {
+  padding: 10px 20px;
+  font-size: var(--texto-base);
+  height: 40px;
+}
+
+.btn--lg {
+  padding: 14px 28px;
+  font-size: var(--texto-lg);
+  height: 48px;
+}
+
+/* ── Icono ── */
+
+.btn__icono {
+  display: flex;
+  align-items: center;
+}
+.btn__icono svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Spinner ── */
+
+.btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+}
+
+.btn--cargando .btn__texto {
+  opacity: 0.7;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Full width (aplicable por className) ── */
+
+.btn--block {
+  width: 100%;
+}
