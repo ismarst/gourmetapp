@@ -1,0 +1,301 @@
+/* =====================================================
+   Reportes — Vista principal del panel administrativo
+   ===================================================== */
+
+.reportes {
+  padding: var(--espacio-xl) var(--espacio-2xl);
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+}
+
+/* ── Encabezado ── */
+
+.reportes__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--espacio-xl);
+}
+
+.reportes__titulo {
+  font-size: var(--texto-3xl);
+  font-weight: var(--peso-bold);
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-xs);
+}
+
+.reportes__subtitulo {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+}
+
+.reportes__periodo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-terciario);
+  background: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-sm) var(--espacio-md);
+}
+
+/* ── KPI Cards ── */
+
+.reportes__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espacio-md);
+  margin-bottom: var(--espacio-xl);
+}
+
+.reportes__kpi {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-md);
+  background: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-lg);
+  transition: box-shadow var(--transicion-normal), border-color var(--transicion-normal);
+}
+
+.reportes__kpi:hover {
+  box-shadow: var(--sombra-md);
+  border-color: var(--color-borde-hover);
+}
+
+.reportes__kpi-icono {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radio-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reportes__kpi-icono--ordenes {
+  background: var(--color-primario-claro);
+  color: var(--color-primario);
+}
+
+.reportes__kpi-icono--ingresos {
+  background: var(--color-exito-claro);
+  color: var(--color-exito);
+}
+
+.reportes__kpi-icono--ticket {
+  background: var(--color-advertencia-claro);
+  color: var(--color-advertencia);
+}
+
+.reportes__kpi-icono--menu {
+  background: var(--color-info-claro);
+  color: var(--color-info);
+}
+
+.reportes__kpi-contenido {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.reportes__kpi-valor {
+  font-size: var(--texto-2xl);
+  font-weight: var(--peso-bold);
+  color: var(--color-texto);
+  line-height: 1.2;
+}
+
+.reportes__kpi-label {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-terciario);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.reportes__kpi-tendencia {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radio-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reportes__kpi-tendencia--neutral {
+  background: var(--color-primario-claro);
+  color: var(--color-texto-terciario);
+}
+
+.reportes__kpi-tendencia--subida {
+  background: var(--color-exito-claro);
+  color: var(--color-exito);
+}
+
+.reportes__kpi-tendencia--bajada {
+  background: var(--color-error-claro);
+  color: var(--color-error);
+}
+
+/* ── Grid principal ── */
+
+.reportes__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--espacio-md);
+}
+
+/* ── Gráfico placeholder ── */
+
+.reportes__grafico-principal {
+  background: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-lg);
+  min-height: 300px;
+}
+
+.reportes__placeholder-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--espacio-lg);
+}
+
+.reportes__placeholder-encabezado h3 {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-semibold);
+  color: var(--color-texto);
+}
+
+.reportes__placeholder-badge {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medium);
+  color: var(--color-texto-terciario);
+  background: var(--color-primario-claro);
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border-radius: var(--radio-full);
+}
+
+.reportes__placeholder-grafico {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+}
+
+.reportes__placeholder-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--espacio-sm);
+  height: 180px;
+  padding: 0 var(--espacio-sm);
+}
+
+.reportes__placeholder-barra {
+  flex: 1;
+  background: linear-gradient(180deg, var(--color-secundario) 0%, var(--color-primario) 100%);
+  border-radius: var(--radio-sm) var(--radio-sm) 0 0;
+  opacity: 0.3;
+  transition: opacity var(--transicion-normal);
+}
+
+.reportes__placeholder-barra:hover {
+  opacity: 0.5;
+}
+
+.reportes__placeholder-eje-x {
+  display: flex;
+  justify-content: space-around;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-terciario);
+}
+
+/* ── Widgets laterales ── */
+
+.reportes__panel-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+.reportes__widget {
+  background: var(--color-fondo-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-lg);
+  flex: 1;
+}
+
+.reportes__placeholder-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+.reportes__placeholder-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+  padding-bottom: var(--espacio-md);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.reportes__placeholder-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.reportes__placeholder-linea {
+  height: 10px;
+  border-radius: var(--radio-full);
+  background: var(--color-fondo);
+}
+
+.reportes__placeholder-linea--corta {
+  width: 40%;
+}
+
+.reportes__placeholder-linea--media {
+  width: 65%;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 1024px) {
+  .reportes__kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reportes__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .reportes {
+    padding: var(--espacio-md);
+  }
+
+  .reportes__encabezado {
+    flex-direction: column;
+    gap: var(--espacio-sm);
+  }
+
+  .reportes__kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .reportes__kpi {
+    padding: var(--espacio-md);
+  }
+
+  .reportes__kpi-icono {
+    width: 40px;
+    height: 40px;
+  }
+}

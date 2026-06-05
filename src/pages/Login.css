@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #1e1b2e 0%, #2d2a3e 50%, #1e1b2e 100%);
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 40%, #0f3460 100%);
   padding: var(--espacio-md);
 }
 
@@ -33,7 +33,7 @@
   width: 64px;
   height: 64px;
   margin: 0 auto var(--espacio-md);
-  background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+  background: linear-gradient(135deg, var(--color-secundario), #e8c97a);
   border-radius: var(--radio-lg);
   box-shadow: var(--sombra-md);
 }

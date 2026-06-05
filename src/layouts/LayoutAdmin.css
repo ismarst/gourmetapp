@@ -1,18 +1,21 @@
-/* ── Layout Admin ── */
+/* =====================================================
+   LayoutAdmin — Panel con Sidepanel Derecho + Responsive
+   ===================================================== */
 
 .layout-admin {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--color-fondo);
 }
 
-/* ── Header ── */
+/* ── Header superior ── */
 
 .layout-admin__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  height: 48px;
   padding: 0 var(--espacio-lg);
   background-color: var(--color-fondo-elevado);
   border-bottom: 1px solid var(--color-borde);
@@ -24,39 +27,57 @@
 .layout-admin__header-izq {
   display: flex;
   align-items: center;
-  gap: var(--espacio-lg);
+  gap: var(--espacio-md);
 }
-
-.layout-admin__marca {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-sm);
-}
-
-.layout-admin__marca-icono {
-  font-size: 20px;
-}
-
-.layout-admin__marca-texto {
-  font-size: var(--texto-lg);
-  font-weight: var(--peso-bold);
-  color: var(--color-primario);
-}
-
-.layout-admin__inquilino-nombre {
-  font-size: var(--texto-sm);
-  color: var(--color-texto-secundario);
-  padding-left: var(--espacio-lg);
-  border-left: 1px solid var(--color-borde);
-}
-
-/* ── Usuario ── */
 
 .layout-admin__header-der {
   display: flex;
   align-items: center;
   gap: var(--espacio-md);
 }
+
+.layout-admin__inquilino-nombre {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medium);
+  color: var(--color-texto-secundario);
+}
+
+/* ── Botón hamburguesa (oculto por defecto) ── */
+
+.layout-admin__hamburguesa {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio-md);
+  color: var(--color-texto);
+  transition: background-color var(--transicion-rapida);
+}
+
+.layout-admin__hamburguesa:hover {
+  background-color: var(--color-primario-claro);
+}
+
+/* ── Botón toggle sidepanel (oculto por defecto) ── */
+
+.layout-admin__toggle-sidepanel {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio-md);
+  color: var(--color-texto-secundario);
+  transition: background-color var(--transicion-rapida), color var(--transicion-rapida);
+}
+
+.layout-admin__toggle-sidepanel:hover {
+  background-color: var(--color-primario-claro);
+  color: var(--color-texto);
+}
+
+/* ── Usuario ── */
 
 .layout-admin__usuario {
   display: flex;
@@ -65,12 +86,12 @@
 }
 
 .layout-admin__avatar {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radio-full);
   background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
   color: var(--color-texto-inverso);
-  font-size: var(--texto-sm);
+  font-size: var(--texto-xs);
   font-weight: var(--peso-semibold);
   display: flex;
   align-items: center;
@@ -97,26 +118,320 @@
   letter-spacing: 0.5px;
 }
 
-/* ── Contenido ── */
+/* ── Cuerpo ── */
+
+.layout-admin__cuerpo {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Contenido principal (izquierda) ── */
 
 .layout-admin__contenido {
   flex: 1;
+  min-width: 0;
+  overflow-y: auto;
   background-color: var(--color-fondo);
 }
 
-/* ── Responsive ── */
+/* ══════════════════════════════════════════
+   Sidepanel — Desktop (>1024px)
+   ══════════════════════════════════════════ */
+
+.layout-admin__sidepanel--desktop {
+  width: var(--ancho-sidebar);
+  background-color: var(--color-fondo-sidepanel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  height: calc(100vh - 48px);
+  position: sticky;
+  top: 48px;
+  overflow-y: auto;
+}
+
+/* ── Drawer (oculto por defecto en desktop) ── */
+
+.layout-admin__sidepanel--drawer {
+  display: none;
+}
+
+.layout-admin__overlay {
+  display: none;
+}
+
+/* ── Sidepanel top ── */
+
+.layout-admin__sidepanel-top {
+  display: flex;
+  flex-direction: column;
+  padding: var(--espacio-lg) 0;
+}
+
+/* ── Marca ── */
+
+.layout-admin__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  padding: 0 var(--espacio-lg);
+  margin-bottom: var(--espacio-xl);
+  position: relative;
+}
+
+.layout-admin__marca-icono {
+  color: var(--color-secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout-admin__marca-texto {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-bold);
+  color: var(--color-texto-inverso);
+  letter-spacing: -0.3px;
+}
+
+.layout-admin__cerrar-drawer {
+  display: none;
+}
+
+/* ── Navegación ── */
+
+.layout-admin__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  padding: 0 var(--espacio-sm);
+}
+
+.layout-admin__nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  width: 100%;
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto-sidepanel);
+  cursor: pointer;
+  transition: background-color var(--transicion-rapida), color var(--transicion-rapida);
+  text-align: left;
+  position: relative;
+}
+
+.layout-admin__nav-item:hover:not(:disabled) {
+  background-color: var(--color-fondo-sidepanel-hover);
+  color: var(--color-texto-sidepanel-activo);
+}
+
+.layout-admin__nav-item--activo {
+  background-color: var(--color-fondo-sidepanel-hover);
+  color: var(--color-texto-sidepanel-activo);
+}
+
+.layout-admin__nav-item--activo::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background-color: var(--color-secundario);
+  border-radius: 0 var(--radio-full) var(--radio-full) 0;
+}
+
+.layout-admin__nav-item--deshabilitado {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.layout-admin__nav-label {
+  flex: 1;
+}
+
+.layout-admin__nav-badge {
+  font-size: 9px;
+  font-weight: var(--peso-semibold);
+  color: var(--color-secundario);
+  background-color: rgba(200, 169, 110, 0.15);
+  padding: 2px 6px;
+  border-radius: var(--radio-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Footer sidepanel ── */
+
+.layout-admin__sidepanel-footer {
+  padding: var(--espacio-md) var(--espacio-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.layout-admin__nav-item--salir {
+  color: var(--color-texto-sidepanel);
+}
+
+.layout-admin__nav-item--salir:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--color-error);
+}
+
+/* ══════════════════════════════════════════
+   Responsive: Tablet (768px — 1024px)
+   Sidepanel colapsado + toggle para expandir
+   ══════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .layout-admin__toggle-sidepanel {
+    display: flex;
+  }
+
+  /* Sidepanel desktop colapsado */
+  .layout-admin__sidepanel--desktop {
+    width: 72px;
+    transition: width var(--transicion-lenta);
+  }
+
+  .layout-admin__sidepanel--desktop .layout-admin__marca-texto,
+  .layout-admin__sidepanel--desktop .layout-admin__nav-label,
+  .layout-admin__sidepanel--desktop .layout-admin__nav-badge {
+    display: none;
+  }
+
+  .layout-admin__sidepanel--desktop .layout-admin__marca {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .layout-admin__sidepanel--desktop .layout-admin__nav-item {
+    justify-content: center;
+    padding: var(--espacio-sm);
+  }
+
+  .layout-admin__sidepanel--desktop .layout-admin__nav-item--activo::before {
+    left: 0;
+  }
+
+  .layout-admin__sidepanel--desktop .layout-admin__sidepanel-footer .layout-admin__nav-item {
+    justify-content: center;
+  }
+
+  /* Cuando se activa el toggle, se oculta el colapsado y se muestra el drawer expandido */
+  .layout-admin__sidepanel--desktop.colapsado {
+    display: none;
+  }
+
+  /* Drawer en tablet: solo visible con clase .--abierto */
+  .layout-admin__sidepanel--drawer {
+    width: var(--ancho-sidebar);
+    background-color: var(--color-fondo-sidepanel);
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+    height: calc(100vh - 48px);
+    overflow-y: auto;
+    z-index: var(--z-sidebar);
+    transition: transform var(--transicion-lenta);
+    position: sticky;
+    top: 48px;
+    transform: translateX(0);
+  }
+
+  .layout-admin__sidepanel--drawer:not(.layout-admin__sidepanel--abierto) {
+    display: none;
+  }
+}
+
+/* ══════════════════════════════════════════
+   Responsive: Mobile (<768px)
+   Sidepanel oculto, hamburguesa + drawer overlay
+   ══════════════════════════════════════════ */
 
 @media (max-width: 768px) {
   .layout-admin__header {
     padding: 0 var(--espacio-md);
-    height: 56px;
-  }
-
-  .layout-admin__inquilino-nombre {
-    display: none;
+    height: 44px;
   }
 
   .layout-admin__usuario-info {
     display: none;
+  }
+
+  .layout-admin__hamburguesa {
+    display: flex;
+  }
+
+  .layout-admin__toggle-sidepanel {
+    display: none;
+  }
+
+  /* Ocultar sidepanel desktop en mobile */
+  .layout-admin__sidepanel--desktop {
+    display: none;
+  }
+
+  /* Overlay */
+  .layout-admin__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: calc(var(--z-sidebar) - 1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transicion-lenta);
+  }
+
+  .layout-admin__overlay--visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Drawer mobile */
+  .layout-admin__sidepanel--drawer {
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--color-fondo-sidepanel);
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: var(--z-sidebar);
+    transform: translateX(100%);
+    transition: transform var(--transicion-lenta);
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+    padding-top: var(--espacio-md);
+  }
+
+  .layout-admin__sidepanel--abierto {
+    transform: translateX(0);
+  }
+
+  /* Cerrar drawer visible en mobile */
+  .layout-admin__cerrar-drawer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radio-md);
+    color: var(--color-texto-sidepanel);
+    margin-left: auto;
+    transition: background-color var(--transicion-rapida), color var(--transicion-rapida);
+  }
+
+  .layout-admin__cerrar-drawer:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-texto-inverso);
   }
 }

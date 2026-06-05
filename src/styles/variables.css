@@ -6,11 +6,11 @@
 
 :root {
   /* ── Colores de marca (defaults — se sobreescriben por inquilino) ── */
-  --color-primario: #6366f1;
-  --color-primario-hover: #4f46e5;
-  --color-primario-claro: rgba(99, 102, 241, 0.1);
-  --color-secundario: #8b5cf6;
-  --color-secundario-hover: #7c3aed;
+  --color-primario: #1a1a2e;
+  --color-primario-hover: #16213e;
+  --color-primario-claro: rgba(26, 26, 46, 0.08);
+  --color-secundario: #c8a96e;
+  --color-secundario-hover: #b8963e;
 
   /* ── Colores semánticos ── */
   --color-exito: #10b981;
@@ -23,24 +23,24 @@
   --color-info-claro: rgba(59, 130, 246, 0.1);
 
   /* ── Superficies y fondo ── */
-  --color-fondo: #f8fafc;
+  --color-fondo: #faf9f7;
   --color-fondo-elevado: #ffffff;
-  --color-fondo-sidebar: #1e1b2e;
-  --color-fondo-sidebar-hover: #2d2a3e;
+  --color-fondo-sidepanel: #1a1a2e;
+  --color-fondo-sidepanel-hover: #16213e;
   --color-fondo-card: #ffffff;
   --color-fondo-input: #ffffff;
 
   /* ── Texto ── */
-  --color-texto: #1e293b;
+  --color-texto: #1a1a2e;
   --color-texto-secundario: #64748b;
   --color-texto-terciario: #94a3b8;
-  --color-texto-inverso: #f8fafc;
-  --color-texto-sidebar: #cbd5e1;
-  --color-texto-sidebar-activo: #ffffff;
+  --color-texto-inverso: #faf9f7;
+  --color-texto-sidepanel: #d4cfc8;
+  --color-texto-sidepanel-activo: #ffffff;
 
   /* ── Bordes ── */
-  --color-borde: #e2e8f0;
-  --color-borde-hover: #cbd5e1;
+  --color-borde: #e8e5e0;
+  --color-borde-hover: #d4d0ca;
   --color-borde-input: #cbd5e1;
   --color-borde-input-focus: var(--color-primario);
   --color-borde-error: var(--color-error);

@@ -140,6 +140,6 @@ textarea {
 /* ── Media queries responsivas ── */
 @media (max-width: 768px) {
   :root {
-    --ancho-sidebar: 0px;
+    --ancho-sidepanel: 0px;
   }
 }
